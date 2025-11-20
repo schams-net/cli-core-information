@@ -1,0 +1,15 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  SchamsNet\CliCoreInformation\:
+    resource: '../Classes/*'
+
+  SchamsNet\CliCoreInformation\Command\VersionCommand:
+    tags:
+      - name: console.command
+        command: 'version:short'
+        description: 'Output the TYPO3 version, for example: 13.4.99'
+        schedulable: false
